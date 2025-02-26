@@ -51,3 +51,8 @@ convention = "google"
 "src/cfd/cli/*" = ["D"]
 "tests/*" = ["D"]
 
+[dependency-groups]
+dev = [
+    "mypy>=1.15.0",
+]
+
