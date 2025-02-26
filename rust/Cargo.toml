@@ -1,0 +1,13 @@
+[package]
+name = "cfd"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "_core"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+ndarray = "0.16.1"
+numpy = "0.23.0"
+pyo3 = { version = "0.23.4", features = ["extension-module", "abi3-py39"] }

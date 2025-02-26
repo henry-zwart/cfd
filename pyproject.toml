@@ -1,0 +1,53 @@
+[project]
+name = "cfd"
+version = "0.1.0"
+description = "Navier Stokes in 12 Steps"
+readme = "README.md"
+authors = [
+    { name = "Henry Zwart", email = "henrybzwart@gmail.com" },
+]
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.10.0",
+    "numpy>=2.2.3",
+]
+
+[build-system]
+requires = ["maturin>=1.0,<2.0"]
+build-backend = "maturin"
+
+[tool.maturin]
+module-name = "cfd._core"
+python-packages = ["cfd"]
+python-source = "src"
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+
+[tool.ruff.lint]
+select = [
+    # pydocstyle
+    "D", # comment to ignore docstring checks
+    # pycodestyle
+    "E",
+    # Pyflakes
+    "F",
+    # pyupgrade
+    "UP",
+    # flake8-bugbear
+    "B",
+    # flake8-simplify
+    "SIM",
+    # isort
+    "I",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+# Ignore incorrect docstrings in the CLI
+"src/cfd/cli/*" = ["D"]
+"tests/*" = ["D"]
+
