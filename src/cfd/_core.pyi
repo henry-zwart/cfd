@@ -70,3 +70,5 @@ class Diffusion1d:
 
     def update(self, dt: float) -> None:
         """Advance simulation by a single step."""
+
+def compute_phi(): ...

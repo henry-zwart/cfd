@@ -3,11 +3,16 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-from cfd._core import Diffusion1d, LinearConvection1d, NonLinearConvection1d
+from cfd._core import (
+    Diffusion1d,
+    LinearConvection1d,
+    NonLinearConvection1d,
+    compute_phi,
+)
 
 
-def main():
-    """Run simulations, generate plots."""
+def plot_1d_stuff():
+    """Plots of 1D systems."""
     lc_system = LinearConvection1d(41, 2.0, 1.0, (0.5, 1.0))
     lc_system.simulate(20)
 
@@ -32,6 +37,11 @@ def main():
     axes[2].set_title("Diffusion")
 
     plt.show()
+
+
+def main():
+    """Run simulations, generate plots."""
+    compute_phi()
 
 
 if __name__ == "__main__":
